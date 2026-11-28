@@ -178,3 +178,16 @@ button.ghost { background: transparent; }
   .brand { flex: 1; }
   .topbar { gap: 8px; padding-inline: 12px; }
 }
+
+/* ---------- приветствие «О сервисе» ---------- */
+#about { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+         padding: 24px 24px 20px; border: 1px solid var(--line); border-radius: 12px;
+         background: var(--surface); color: var(--text); box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+#about::backdrop { background: rgba(10, 16, 15, .45); }
+#about h2 { font-size: 20px; margin: 0 32px 10px 0; }
+.about-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; padding: 0;
+           font-size: 22px; line-height: 1; border: none; }
+.about-lead { margin-bottom: 12px; }
+.about-list { margin: 0 0 12px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.about-note { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+#about-ok { width: 100%; }

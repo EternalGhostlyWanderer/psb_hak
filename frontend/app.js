@@ -458,6 +458,37 @@ $("new-chat").onclick = () => {
   $("question").focus();
 };
 $("show-docs").onclick = showDocuments;
+
+// ---------- приветствие «О сервисе» ----------
+// Показываем при первом визите: человек без условий кейса сразу понимает, что это за программа.
+// Отметка «уже видел» хранится в браузере; если хранилище недоступно — окно просто покажется снова.
+const ABOUT_KEY = "la-about-seen";
+function openAbout() {
+  const d = $("about");
+  if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
+  else d.setAttribute("open", "");
+}
+function closeAbout() {
+  const d = $("about");
+  if (typeof d.close === "function" && d.open) d.close(); else d.removeAttribute("open");
+}
+$("about").addEventListener("close", () => {
+  try { localStorage.setItem(ABOUT_KEY, "1"); } catch { /* приватный режим — не страшно */ }
+  $("question").focus();
+});
+$("about-close").onclick = closeAbout;
+$("about-ok").onclick = closeAbout;
+// Клик по затемнению вокруг окна закрывает его; клик по полям внутри окна — нет.
+$("about").addEventListener("click", (e) => {
+  if (e.target !== $("about")) return;
+  const r = $("about").getBoundingClientRect();
+  const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  if (!inside) closeAbout();
+});
+$("show-about").onclick = openAbout;
+let aboutSeen = false;
+try { aboutSeen = localStorage.getItem(ABOUT_KEY) === "1"; } catch { aboutSeen = false; }
+if (!aboutSeen) openAbout();
 $("viewer-close").onclick = closeViewer;
 $("toggle-sidebar").onclick = () => {
   const open = $("sidebar").classList.toggle("open");

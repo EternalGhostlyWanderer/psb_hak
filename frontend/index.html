@@ -12,8 +12,32 @@
     <button id="toggle-sidebar" class="ghost only-narrow" type="button" aria-controls="sidebar" aria-expanded="false">Диалоги</button>
     <div class="brand"><span class="brand-mark" aria-hidden="true">§</span><span class="brand-name">Юридический ассистент</span></div>
     <span id="health" class="health">проверяю подключение…</span>
+    <button id="show-about" class="ghost" type="button" aria-label="О сервисе"><span class="wide-only">О сервисе</span><span class="narrow-only">?</span></button>
     <button id="show-docs" class="ghost" type="button" aria-label="Документы базы"><span class="wide-only">Документы базы</span><span class="narrow-only">Документы</span></button>
   </header>
+
+  <!-- Приветствие: открывается при первом визите, закрывается крестиком, клавишей Esc или кнопкой.
+       Снова открыть — кнопкой «О сервисе» в шапке. -->
+  <dialog id="about" aria-labelledby="about-title">
+    <button id="about-close" class="about-x ghost" type="button" aria-label="Закрыть">×</button>
+    <h2 id="about-title">Юридический ассистент</h2>
+    <p class="about-lead">Помощник для юристов: отвечает на вопросы по договорам, внутренним регламентам
+      и статьям законов и к каждому выводу даёт ссылку на конкретный пункт документа.</p>
+    <ul class="about-list">
+      <li><b>Только по базе.</b> В базе 21 документ: договоры и регламенты учебной компании
+        ООО «Меридиан» и статьи ТК, НК, КоАП, закона о персональных данных и закона о МРОТ.
+        Компания и её документы вымышлены — это демонстрационная база хакатона.</li>
+      <li><b>Не выдумывает.</b> Если в базе ответа нет, ассистент так и говорит, а не отвечает по памяти.
+        Если ответ есть частично — отвечает по найденному и называет, чего не хватает.</li>
+      <li><b>Учитывает дату.</b> Для события в прошлом применяет редакцию документа, действовавшую тогда,
+        и изменения из дополнительных соглашений.</li>
+      <li><b>Источник рядом.</b> Под ответом — кнопки источников: нажмите, и справа откроется документ
+        с выделенным пунктом.</li>
+    </ul>
+    <p class="about-note">Ответ готовит языковая модель. Это прототип для хакатона Hack&amp;Change 2026
+      (кейс ПСБ), а не юридическая консультация.</p>
+    <button id="about-ok" class="primary" type="button">Понятно, начать</button>
+  </dialog>
 
   <main id="layout">
     <!-- Левая колонка: история диалогов (хранится в браузере) -->
